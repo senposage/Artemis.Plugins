@@ -26,6 +26,7 @@ jobs:
           dotnet-version: 10.0.x
           
       - name: Install Plugin Uploader
+        if: github.repository == 'Artemis-RGB/Artemis.Plugins'
         run: dotnet tool install ArtemisRGB.Tools.PluginUploader --global
 
       - name: Restore
@@ -67,4 +68,5 @@ jobs:
           if-no-files-found: error
 
       - name: Upload to Workshop
+        if: github.repository == 'Artemis-RGB/Artemis.Plugins'
         run: artemis-plugin-uploader upload --pat ${{ secrets.WORKSHOP_PAT }} --folder '${{ steps.compute.outputs.publishDir }}'

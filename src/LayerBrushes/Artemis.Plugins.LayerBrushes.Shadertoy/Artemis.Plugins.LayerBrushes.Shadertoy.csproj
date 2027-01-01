@@ -16,10 +16,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <Reference Include="AvaloniaEdit">
-      <HintPath>C:\Program Files\Artemis\AvaloniaEdit.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="11.3.0" IncludeAssets="compile" />
   </ItemGroup>
 
   <!-- ANGLE DLLs (libEGL.dll + libGLESv2.dll) are OPTIONAL in native\.

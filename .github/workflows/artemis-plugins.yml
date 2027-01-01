@@ -23,6 +23,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Install Plugin Uploader
+        if: github.repository == 'Artemis-RGB/Artemis.Plugins'
         run: dotnet tool install ArtemisRGB.Tools.PluginUploader --global
         
       - name: Update plugin.json version to date-based version
@@ -41,4 +42,5 @@ jobs:
         run: dotnet publish -c Release src
 
       - name: Upload to Workshop
+        if: github.repository == 'Artemis-RGB/Artemis.Plugins'
         run: artemis-plugin-uploader upload-all --pat ${{ secrets.WORKSHOP_PAT }} --folder src
